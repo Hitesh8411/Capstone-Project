@@ -1,0 +1,51 @@
+🔥 FRONTEND ARCHITECTURE & INTERVIEW EXPLANATION 🔥
+
+==================================================
+1. TECH STACK & WHY WE CHOSE IT
+==================================================
+- React.js (Vite): Faster builds and better developer experience.
+- Axios: More powerful than 'fetch' (interceptors, better error handling, automatic JSON parsing).
+- Lucide React: Lightweight, modern icons for a premium UI.
+- Vanilla CSS: Maximum control over the "Fisherman" design system (gradients, 3D layouts).
+
+==================================================
+2. CORE FRONTEND SETUP (src/services/api.js)
+==================================================
+Code:
+  const api = axios.create({
+    baseURL: "http://localhost:5000/api",
+    withCredentials: true
+  });
+
+Why this line matters:
+- 'withCredentials: true' is the MOST CRITICAL PART. Browsers normally block cookies in cross-origin requests. This line tells Axios: "Take the login cookie from the backend and send it back automatically on every request." Without this, the /profile API will always return "No token provided".
+
+==================================================
+3. REGISTER & LOGIN LOGIC (src/pages/Register.jsx)
+==================================================
+Validation Flow:
+- We match the Backend's rules EXACTLY. 
+- Example: Name >= 10 chars. We handle this in the 'handleSubmit' to stop bad data before it even hits the server.
+
+Error Handling:
+- 'err.response?.data?.message': This line pulls the EXACT error message we wrote in our backend (like "email already exists") and shows it to the user. This creates a professional experience.
+
+==================================================
+4. PROTECTED ROUTES & STATE (src/App.jsx)
+==================================================
+- We use 'react-router-dom' to manage navigation.
+- The '/' route automatically redirects to '/register' if the user isn't logged in, creating a clear entry point.
+
+==================================================
+5. INTERVIEW TIPS (How to explain this to an employer)
+==================================================
+Question: "How did you connect your frontend to your backend?"
+Answer: 
+"I implemented a decoupled architecture using React and Node.js. 
+To handle authentication, I chose Cookie-based JWT instead of LocalStorage because it's more secure against XSS attacks. 
+I configured a centralized Axios instance with 'withCredentials' enabled to manage the session lifecycle. 
+I also implemented a global design system in CSS to ensure the UI remained consistent and high-fidelity, matching the client's creative brief."
+
+Question: "What is withCredentials?"
+Answer:
+"It is a boolean that indicates whether cross-site Access-Control requests should be made using credentials (like cookies or TLS certificates). In my project, it was essential for the backend to 'set-cookie' and for the frontend to send that cookie back during protected API calls like /profile."

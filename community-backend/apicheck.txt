@@ -1,0 +1,78 @@
+### Campus Connect API Testing Guide (Thunder Client / Postman)
+
+Base URL: http://localhost:5000/api
+
+---
+
+#### 1. User Authentication & Profile
+
+**Register User**
+- **Endpoint:** POST `/users/register`
+- **Body (JSON):**
+```json
+{
+  "name": "hitesh",
+  "email": "hitesh@example.com",
+  "password": "password123"
+}
+```
+
+**Login User**
+- **Endpoint:** POST `/users/login`
+- **Body (JSON):**
+```json
+{
+  "email": "hitesh@example.com",
+  "password": "password123"
+}
+```
+
+**Get Profile (Requires Auth Cookie/Token)**
+- **Endpoint:** GET `/users/profile`
+- **Headers:** Authorization: Bearer <token> (if not using cookies)
+
+**Make User a Host (Requires Auth)**
+- **Endpoint:** POST `/users/make-host?userID=<USER_ID>`
+- **Query Params:** userID (The ID of the user to promote)
+
+**Join a Community (Requires Auth)**
+- **Endpoint:** PATCH `/users/join-community?communtyID=<COMMUNITY_ID>`
+- **Query Params:** communtyID (Note: matches controller spelling)
+
+---
+
+#### 2. Communities
+
+**Create Community (Requires Auth + Host Role)**
+- **Endpoint:** POST `/communities/create`
+- **Body (JSON):**
+```json
+{
+  "name": "Innovation Hub",
+  "description": "A place for tech enthusiasts to collaborate.",
+  "host": "<USER_ID>",
+  "category": "Technology"
+}
+```
+
+**Join Community Alternate (PlaceHolder)**
+- **Endpoint:** POST `/communities/join`
+- **Note:** Implementation is currently an empty handler in routes.
+
+---
+
+#### 3. Events (In Progress)
+
+**Get Event Details**
+- **Endpoint:** GET `/events/:id`
+
+**RSVP to Event**
+- **Endpoint:** POST `/events/rsvp`
+
+**Cancel RSVP**
+- **Endpoint:** POST `/events/cancel-rsvp`
+
+---
+
+#### Note on Authentication:
+For protected routes (Profile, Create Community, etc.), ensure you are logged in. The server sends a `token` cookie, or you can copy the `token` from the login response and add it as a Bearer token in the `Authorization` header.
