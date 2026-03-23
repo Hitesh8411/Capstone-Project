@@ -5,6 +5,7 @@ import connectDb from "./config/db.js";
 import userRoutes from "./routes/userRoutes.js";
 import communityRoutes from "./routes/communityRoutes.js";
 import cookieParser from "cookie-parser";
+import eventRoutes from "./routes/eventRoutes.js";
 
 dotenv.config();
 
@@ -14,13 +15,15 @@ app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 5000;
 const MONGO_URI =
   process.env.MONGO_URI || "mongodb://localhost:27017/community";
 connectDb(MONGO_URI);
 
 app.use("/api/user", userRoutes);
 app.use("/api/community", communityRoutes);
+app.use("/api/event", eventRoutes);
+
 
 app.listen(PORT, () => {
   console.log("Server is listening to PORT: ", PORT);

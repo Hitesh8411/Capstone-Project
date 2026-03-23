@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { get } from "mongoose";
 import Community from "../models/Community.js";
 
 const createCommunity = async ({ name, description, host, category }) => {
@@ -18,6 +18,43 @@ const createCommunity = async ({ name, description, host, category }) => {
   await new Community({ name, description, host, category }).save();
 };
 
+const getAllCommunities = async () => {
+  //lean is just converting mongoose object to plain js object
+  const communities = await Community.find().lean();
+  return communities;
+};
+//specific community
+
+const getSpecificCommuinity = async (id) => {
+  if (!mongoose.Types.ObjectId.isValid(id))
+    throw new Error("id is not a valid ObjectId");
+
+  const community = await Community.findById(id)
+    .populate({
+      path: "host",
+      select: "name _id",
+    })
+    .lean();
+  return community;
+};
+
+const getCommunitiesWithMembers =async(id) => {
+  if (!mongoose.Types.ObjectId.isValid(id))
+    throw new Error("id is not a valid ObjectId");
+
+  const community = await Community.find(id).lean();
+
+   if(!community) throw new Error("community not found")
+
+  const members=await User.find({joinedCommunities: id}).lean();
+
+  community.members=members;
+  return community;
+
+};
 export default {
   createCommunity,
+  getAllCommunities,
+  getSpecificCommuinity,
+  getCommunitiesWithMembers,
 };

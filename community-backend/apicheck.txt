@@ -55,11 +55,23 @@ Base URL: http://localhost:5000/api
 }
 ```
 
+**Get All Communities**
+- **Endpoint:** GET `/communities/all`
+
+**Get Communities With Members**
+- **Endpoint:** GET `/communities/with-members`
+- **Description:** Returns a list of communities including their members.
+
+**Get Specific Community**
+- **Endpoint:** GET `/communities/:id`
+- **Example:** GET `/communities/65abcdef1234567890def123`
+- **Description:** Returns the complete details of a specific community using its MongoDB ObjectId.
+
 **Join Community Alternate (PlaceHolder)**
 - **Endpoint:** POST `/communities/join`
 - **Note:** Implementation is currently an empty handler in routes.
-
 ---
+
 
 #### 3. Events (In Progress)
 

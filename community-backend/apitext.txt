@@ -1,0 +1,100 @@
+### 1. User Routes (Base: /api/users)
+
+---
+REGISTER USER
+Method: POST
+URL: http://localhost:5000/api/users/register
+Headers: Content-Type: application/json
+Body:
+{
+  "name": "John Doe",
+  "email": "johndoe@example.com",
+  "password": "password123"
+}
+
+---
+LOGIN USER
+Note: In your code this is currently a GET request that expects a body.
+Method: GET
+URL: http://localhost:5000/api/users/login
+Headers: Content-Type: application/json
+Body:
+{
+  "email": "johndoe@example.com",
+  "password": "password123"
+}
+
+---
+JOIN COMMUNITY
+Method: PATCH
+URL: http://localhost:5000/api/users/join-community?communityId=<REPLACE_WITH_COMMUNITY_ID>
+Headers: Cookie: token=<YOUR_TOKEN>
+Body: None
+
+---
+MAKE HOST
+Method: PATCH
+URL: http://localhost:5000/api/users/make-host
+Headers: Cookie: token=<YOUR_TOKEN>
+Body: None
+
+
+### 2. Community Routes (Base: /api/communities)
+
+---
+CREATE COMMUNITY
+Method: POST
+URL: http://localhost:5000/api/communities/create
+Headers: 
+  Content-Type: application/json
+  Cookie: token=<YOUR_TOKEN>
+Body:
+{
+  "name": "MERN Stack Devs",
+  "description": "A community for MERN stack developers.",
+  "host": "<REPLACE_WITH_USER_ID>",
+  "category": "mern" 
+}
+*Note: Valid categories are: "chess", "mern", "cooking", "tech", "jobs", "sports", "politics"*
+
+---
+JOIN COMMUNITY (Not fully implemented yet)
+Method: POST
+URL: http://localhost:5000/api/communities/join
+Headers: Cookie: token=<YOUR_TOKEN>
+Body: None
+
+
+### 3. Event Routes (Base: /api/event)
+
+---
+CREATE EVENT
+Method: POST
+URL: http://localhost:5000/api/event/
+Headers: 
+  Content-Type: application/json
+  Cookie: token=<YOUR_TOKEN>
+Body:
+{
+  "name": "Weekly Tech Meetup",
+  "description": "Discussing the latest in web development.",
+  "communityId": "<REPLACE_WITH_COMMUNITY_ID>",
+  "city": "New York",
+  "venue": "Tech Hub Central",
+  "time": "2026-04-01T10:00:00Z"
+}
+
+---
+GET EVENT BY ID (Not fully implemented yet)
+Method: GET
+URL: http://localhost:5000/api/event/<REPLACE_WITH_EVENT_ID>
+
+---
+RSVP TO EVENT (Not fully implemented yet)
+Method: POST
+URL: http://localhost:5000/api/event/rsvp
+
+---
+CANCEL RSVP (Not fully implemented yet)
+Method: POST
+URL: http://localhost:5000/api/event/cancel-rsvp

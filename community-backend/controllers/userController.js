@@ -105,9 +105,30 @@ const makeHost = async (req, res) => {
   }
 };
 
+const getMe = async (req, res) => {
+  try {
+    res.json({
+      data: {
+        user: req.user,
+      },
+      error: null,
+    });
+  } catch (err) {
+    console.log(err.message);
+    res.json({
+      error: {
+        message: "failed to get user data",
+        info: err.message,
+      },
+      data: null,
+    });
+  }
+};
+
 export default {
   register,
   login,
   joinCommunity,
   makeHost,
+  getMe,
 };

@@ -13,6 +13,11 @@ router.post(
   communityController.createCommunity,
 );
 
+router.get("/all", communityController.getAllCommunities);
+router.get("/with-members", communityController.getCommunitiesWithMembers);
+router.get("/:id", communityController.getSpecificCommuinity);
+
+
 router.post("/join", (req, res) => {});
 
 export default router;
